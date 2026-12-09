@@ -1220,11 +1220,391 @@ h3 {
 
 /* Giảm chuyển động nếu máy bật chế độ đó */
 @media (prefers-reduced-motion: reduce) {
-  .twinkle {
-    animation: none;
+  .twinkle,
+  .sparkles span,
+  .hero-crown,
+  .hero-num,
+  .progress-fill,
+  .action-main .action-icon {
+    animation: none !important;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
   }
 }
+
+/* ——— Thi thử: chọn bài + số câu ——— */
+.setup-card {
+  background: var(--card);
+  border: 1px solid var(--pink-200);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.setup-card h2 {
+  font-size: 1.3rem;
+}
+
+.setup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.setup-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.pick-card {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--pink-200);
+  border-radius: 16px;
+  padding: 13px 14px;
+  color: var(--ink);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.pick-card.picked {
+  border-color: var(--gold-400);
+  background: linear-gradient(150deg, var(--pink-100), var(--lav-100));
+}
+
+.pick-check {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--lav-300);
+  background: #fff;
+  color: var(--plum-700);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-top: 1px;
+}
+
+.pick-card.picked .pick-check {
+  border-color: var(--gold-400);
+  background: var(--gold-300);
+}
+
+.pick-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pick-no {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--pink-500);
+  font-size: 0.95rem;
+}
+
+.pick-title {
+  font-weight: 600;
+  color: var(--plum-900);
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+.pick-count {
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+}
+
+.pool-info {
+  margin: 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+}
+
+.pool-info b {
+  color: var(--plum-700);
+}
+
+.count-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.count-btn {
+  border: 2px solid var(--pink-200);
+  background: #fff;
+  color: var(--plum-700);
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 48px;
+}
+
+.count-btn.active {
+  border-color: var(--gold-400);
+  background: linear-gradient(135deg, var(--pink-200), var(--lav-200));
+  box-shadow: var(--shadow-sm);
+}
+
+/* ——— Thi thử: danh sách câu hỏi ——— */
+.exam-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.q-lesson {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--plum-700);
+  background: var(--pink-100);
+  border-radius: 999px;
+  padding: 3px 11px;
+}
+
+.q-mark {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.q-mark.ok {
+  color: var(--green-ink);
+}
+
+.q-mark.bad {
+  color: var(--red-ink);
+}
+
+.bottom-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--plum-700);
+  font-size: 0.97rem;
+  padding-left: 6px;
+}
+
+@media (max-width: 640px) {
+  .setup-card {
+    padding: 18px;
+  }
+
+  .pick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .count-btn {
+    flex: 1 1 40%;
+  }
+
+  .bottom-info {
+    font-size: 0.9rem;
+  }
+}
+
+/* ————————————————————————————————
+   Hiệu ứng động — nhẹ nhàng, cute, công chúa
+   Bay lên nhẹ, nảy mềm, lấp lánh, sao rơi.
+   Mọi hiệu ứng đều tắt khi máy bật giảm chuyển động.
+———————————————————————————————— */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.96); }
+  60% { transform: scale(1.015); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounceSoft {
+  0% { opacity: 0; transform: scale(0.94) translateY(12px); }
+  60% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes sparkleFall {
+  0% { transform: translateY(-16px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.9; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(340px) rotate(140deg); opacity: 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 8px 20px rgba(217, 106, 151, 0.35); }
+  50% { box-shadow: 0 8px 26px rgba(217, 106, 151, 0.55), 0 0 0 4px rgba(249, 213, 224, 0.5); }
+}
+
+/* Trang và thẻ bay lên nhẹ khi mở */
+.page > * {
+  animation: fadeUp 0.45s ease both;
+}
+
+.page > *:nth-child(2) { animation-delay: 0.05s; }
+.page > *:nth-child(3) { animation-delay: 0.1s; }
+.page > *:nth-child(4) { animation-delay: 0.15s; }
+
+.hero,
+.q-card,
+.setup-card,
+.essay-group,
+.empty-card {
+  animation: fadeUp 0.5s ease both;
+}
+
+.lesson-card {
+  animation: fadeUp 0.5s ease both;
+}
+
+.lesson-grid .lesson-card:nth-child(3n + 2) { animation-delay: 0.06s; }
+.lesson-grid .lesson-card:nth-child(3n) { animation-delay: 0.12s; }
+
+/* Vương miện đung đưa + chữ 600 câu lấp lánh */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-crown {
+  display: inline-block;
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--gold-400);
+  animation: bob 3s ease-in-out infinite;
+}
+
+.hero-tag {
+  margin: 8px 0 0;
+  color: var(--pink-500);
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.hero-num {
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Sao rơi trong thẻ kết quả và hero */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkles span {
+  position: absolute;
+  top: -18px;
+  opacity: 0;
+  animation: sparkleFall linear infinite;
+}
+
+.results-card,
+.hero {
+  position: relative;
+}
+
+.results-card {
+  overflow: hidden;
+  animation: bounceSoft 0.55s ease both;
+}
+
+.results-card > *:not(.sparkles) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Nút: nảy nhẹ khi bấm, phát sáng nhẹ khi là nút chính */
+.btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  animation: pulseGlow 2.2s ease-in-out infinite;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Đáp án chọn thì nảy lên, đúng thì hiện nhẹ nhàng */
+.opt.picked {
+  animation: popIn 0.25s ease both;
+}
+
+.opt.correct {
+  animation: popIn 0.3s ease both;
+}
+
+.feedback {
+  animation: popIn 0.3s ease both;
+}
+
+.pick-card.picked,
+.count-btn.active,
+.mode-card.active {
+  animation: popIn 0.25s ease both;
+}
+
+/* Thanh tiến độ óng ánh chạy nhẹ */
+.progress-fill {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Icon chính đung đưa */
+.action-main .action-icon {
+  animation: bob 3s ease-in-out infinite;
+}
+
+/* Sao nền bay thêm */
+.t6 { top: 35%; left: 44%; animation-delay: 0.4s; font-size: 10px; }
+.t7 { top: 58%; right: 12%; animation-delay: 1.5s; font-size: 13px; }
+.t8 { top: 78%; left: 40%; animation-delay: 2.3s; font-size: 12px; }
+.t9 { top: 15%; left: 30%; animation-delay: 0.9s; font-size: 11px; }

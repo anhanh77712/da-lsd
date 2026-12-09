@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { recordAnswer, qidOf } from '../lib/progress.js'
+import Sparkles from './Sparkles.jsx'
 
 function shuffleArr(a) {
   const x = [...a]
@@ -13,7 +14,7 @@ function shuffleArr(a) {
 const sameSet = (a, b) => a.length === b.length && a.every((v) => b.includes(v))
 const letters = (arr) => arr.join(', ')
 
-function scoreMessage(pct) {
+export function scoreMessage(pct) {
   if (pct >= 90) return 'Xuất sắc như công chúa Ori vậy ✦'
   if (pct >= 70) return 'Giỏi lắm nè, cố thêm chút nữa là trọn vẹn'
   if (pct >= 50) return 'Được một nửa rồi, ôn lại Nhớ nhanh rồi làm lại nhé'
@@ -187,6 +188,7 @@ export default function Quiz({ questions, title, subtitle, remember, onExit, onP
     return (
       <div className="page">
         <div className="results-card">
+          <Sparkles />
           <p className="eyebrow">✦ Kết quả ✦</p>
           <p className="results-score">
             {ok} / {total}
@@ -329,6 +331,7 @@ export default function Quiz({ questions, title, subtitle, remember, onExit, onP
 
           {mode === 'instant' && allChecked && (
             <div className="results-card mini">
+              <Sparkles />
               <p className="eyebrow">✦ Xong hết rồi ✦</p>
               <p className="results-score">
                 {correctCount} / {total}

@@ -2,22 +2,14 @@ import { useEffect, useMemo, useState } from 'react'
 import data from './data/questions.json'
 import { loadProgress, resetProgress } from './lib/progress.js'
 import Quiz from './components/Quiz.jsx'
+import MockTest from './components/MockTest.jsx'
 import EssayView from './components/EssayView.jsx'
-
-function shuffleArr(a) {
-  const x = [...a]
-  for (let i = x.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[x[i], x[j]] = [x[j], x[i]]
-  }
-  return x
-}
+import Sparkles from './components/Sparkles.jsx'
 
 export default function App() {
   const [view, setView] = useState('home') // home | lesson | mock | wrong | essay
   const [lessonId, setLessonId] = useState(null)
   const [progress, setProgress] = useState(loadProgress)
-  const [mockKey, setMockKey] = useState(0)
 
   const refresh = () => setProgress(loadProgress())
 
@@ -42,8 +34,6 @@ export default function App() {
       }),
     [allQs, progress],
   )
-
-  const mockQs = useMemo(() => shuffleArr(allQs).slice(0, 10), [allQs, mockKey])
 
   const lessonStats = (lesson) => {
     let done = 0
@@ -73,20 +63,29 @@ export default function App() {
         <span className="twinkle t3">✦</span>
         <span className="twinkle t4">✦</span>
         <span className="twinkle t5">✦</span>
+        <span className="twinkle t6">✦</span>
+        <span className="twinkle t7">✦</span>
+        <span className="twinkle t8">❀</span>
+        <span className="twinkle t9">✦</span>
       </div>
 
       <div className="container">
         {view === 'home' && (
           <main className="page">
             <header className="hero">
+              <Sparkles />
+              <span className="hero-crown" aria-hidden="true">
+                ♛
+              </span>
               <p className="eyebrow">✦ Lịch sử Đảng ✦</p>
               <h1>
                 Ôn trắc nghiệm
                 <span className="hero-num">600 câu</span>
               </h1>
               <p className="lede">
-                17 bài theo slide tổng kết • Có đáp án • Thi thử 10 câu như đề thật
+                17 bài theo slide tổng kết • Có đáp án • Thi thử chọn bài, chọn số câu
               </p>
+              <p className="hero-tag">Cùng công chúa Ori ôn bài thật vui nhé</p>
               <div className="gold-rule">
                 <span>✦</span>
               </div>
@@ -109,14 +108,11 @@ export default function App() {
               <div className="actions-row">
                 <button
                   className="action-card action-main"
-                  onClick={() => {
-                    setMockKey((k) => k + 1)
-                    setView('mock')
-                  }}
+                  onClick={() => setView('mock')}
                 >
                   <span className="action-icon">♛</span>
-                  <span className="action-title">Thi thử 10 câu</span>
-                  <span className="action-desc">Ngẫu nhiên từ 17 bài</span>
+                  <span className="action-title">Thi thử</span>
+                  <span className="action-desc">Chọn bài, chọn số câu</span>
                 </button>
                 <button
                   className="action-card"
@@ -201,14 +197,7 @@ export default function App() {
         )}
 
         {view === 'mock' && (
-          <Quiz
-            key={`mock-${mockKey}`}
-            questions={mockQs}
-            title="Thi thử 10 câu"
-            subtitle="Ngẫu nhiên từ 17 bài — giống đề thi thật"
-            onExit={goHome}
-            onProgress={refresh}
-          />
+          <MockTest lessons={data.lessons} onExit={goHome} onProgress={refresh} />
         )}
 
         {view === 'wrong' &&

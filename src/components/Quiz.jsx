@@ -72,7 +72,7 @@ export default function Quiz({ questions, title, subtitle, remember, onExit, onP
     setShowNav(false)
   }
 
-  const qid = (item) => qidOf(item.lessonId, item.n)
+  const qid = (item) => item.qid || qidOf(item.lessonId, item.n)
 
   const chooseSingle = (letter) => {
     if (!q || (mode === 'instant' && checked[idx])) return
@@ -325,6 +325,7 @@ export default function Quiz({ questions, title, subtitle, remember, onExit, onP
                     nhé!
                   </p>
                 )}
+                {q.explanation && <p className="explanation">{q.explanation}</p>}
               </div>
             )}
           </article>

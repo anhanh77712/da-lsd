@@ -4,10 +4,12 @@ import { loadProgress, resetProgress } from './lib/progress.js'
 import Quiz from './components/Quiz.jsx'
 import MockTest from './components/MockTest.jsx'
 import EssayView from './components/EssayView.jsx'
+import ReasoningView from './components/ReasoningView.jsx'
+import ReferenceView from './components/ReferenceView.jsx'
 import Sparkles from './components/Sparkles.jsx'
 
 export default function App() {
-  const [view, setView] = useState('home') // home | lesson | mock | wrong | essay
+  const [view, setView] = useState('home') // home | lesson | mock | wrong | essay | reasoning | reference
   const [lessonId, setLessonId] = useState(null)
   const [progress, setProgress] = useState(loadProgress)
 
@@ -22,8 +24,9 @@ export default function App() {
     [],
   )
 
-  const doneCount = Object.keys(progress).length
-  const correctCount = Object.values(progress).filter((p) => p.correct).length
+  const mainProgress = Object.entries(progress).filter(([k]) => k.startsWith('B'))
+  const doneCount = mainProgress.length
+  const correctCount = mainProgress.filter(([, p]) => p.correct).length
   const accuracy = doneCount ? Math.round((correctCount / doneCount) * 100) : 0
 
   const wrongQs = useMemo(
@@ -83,7 +86,7 @@ export default function App() {
                 <span className="hero-num">600 câu</span>
               </h1>
               <p className="lede">
-                17 bài theo slide tổng kết • Có đáp án • Thi thử chọn bài, chọn số câu
+                17 bài theo slide tổng kết • Đáp án đã sửa • Thêm 51 câu suy luận kèm giải thích
               </p>
               <p className="hero-tag">Cùng công chúa Ori ôn bài thật vui nhé</p>
               <div className="gold-rule">
@@ -124,6 +127,16 @@ export default function App() {
                   <span className="action-desc">
                     {wrongQs.length === 0 ? 'Chưa có câu sai nè' : `${wrongQs.length} câu cần ôn lại`}
                   </span>
+                </button>
+                <button className="action-card" onClick={() => setView('reasoning')}>
+                  <span className="action-icon">✦</span>
+                  <span className="action-title">Suy luận bổ sung</span>
+                  <span className="action-desc">51 câu kèm giải thích</span>
+                </button>
+                <button className="action-card" onClick={() => setView('reference')}>
+                  <span className="action-icon">☰</span>
+                  <span className="action-title">Tra nhanh</span>
+                  <span className="action-desc">Niên biểu, đại hội, khẩu hiệu</span>
                 </button>
                 <button className="action-card" onClick={() => setView('essay')}>
                   <span className="action-icon">✎</span>
@@ -223,7 +236,21 @@ export default function App() {
             />
           ))}
 
-        {view === 'essay' && <EssayView essay={data.essay} onExit={goHome} />}
+        {view === 'essay' && (
+          <EssayView essay={data.essay} essayTable={data.essayTable} onExit={goHome} />
+        )}
+
+        {view === 'reasoning' && (
+          <ReasoningView
+            reasoning={data.reasoning}
+            onExit={goHome}
+            onProgress={refresh}
+          />
+        )}
+
+        {view === 'reference' && (
+          <ReferenceView reference={data.reference} onExit={goHome} />
+        )}
       </div>
     </div>
   )

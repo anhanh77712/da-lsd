@@ -1,5 +1,5 @@
 // Tiến độ ôn tập — lưu trên trình duyệt (localStorage), không cần tài khoản.
-const KEY = 'lsd-progress-v1'
+const KEY = 'lsd-progress-v2'
 
 export function loadProgress() {
   try {
